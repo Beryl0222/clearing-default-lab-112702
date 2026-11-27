@@ -1,0 +1,185 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "defaultMember": "D",
+    "portDeadline": "2026-11-27T04:00:00Z",
+    "positions": [
+      {
+        "id": "P1",
+        "owner": "C1",
+        "accountType": "client",
+        "contract": "F1",
+        "qty": "10",
+        "entryPrice": "100"
+      },
+      {
+        "id": "P2",
+        "owner": "C2",
+        "accountType": "client",
+        "contract": "F1",
+        "qty": "-6",
+        "entryPrice": "102"
+      },
+      {
+        "id": "P3",
+        "owner": "D",
+        "accountType": "house",
+        "contract": "F1",
+        "qty": "-12",
+        "entryPrice": "98"
+      }
+    ],
+    "collateral": [
+      {
+        "owner": "C1",
+        "segregation": "CLIENT-C1",
+        "amount": "5000"
+      },
+      {
+        "owner": "C2",
+        "segregation": "CLIENT-C2",
+        "amount": "3000"
+      },
+      {
+        "owner": "D",
+        "segregation": "HOUSE",
+        "amount": "2000"
+      }
+    ],
+    "members": [
+      {
+        "id": "M1",
+        "capacity": "12",
+        "fund": "1500"
+      },
+      {
+        "id": "M2",
+        "capacity": "10",
+        "fund": "2500"
+      }
+    ],
+    "waterfall": {
+      "defaultFund": "1000",
+      "dedicatedCapital": "500"
+    }
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "default_freeze",
+      "payload": {
+        "member": "D"
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "port_request",
+      "payload": {
+        "id": "PR1",
+        "client": "C1",
+        "receiver": "M1",
+        "position": "P1",
+        "qty": "10"
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "port_request",
+      "payload": {
+        "id": "PR2",
+        "client": "C2",
+        "receiver": "M1",
+        "position": "P2",
+        "qty": "-6"
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "port_reply",
+      "payload": {
+        "request": "PR1",
+        "accepted": "6",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "hedge_fill",
+      "payload": {
+        "id": "H1",
+        "contract": "F1",
+        "qty": "5",
+        "price": "103"
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "auction_bid",
+      "payload": {
+        "id": "B1",
+        "member": "M2",
+        "positions": [
+          "P2",
+          "P3"
+        ],
+        "maxQty": "10",
+        "price": "96",
+        "allOrNone": false
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "clock",
+      "payload": {
+        "at": "2026-11-27T04:00:00Z"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "port_reply",
+      "payload": {
+        "request": "PR2",
+        "accepted": "0",
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "auction_fill",
+      "payload": {
+        "bid": "B1",
+        "qty": "8",
+        "status": "confirmed"
+      }
+    },
+    {
+      "id": "e010",
+      "sequence": 10,
+      "observedAt": "2026-11-27T00:00:10+00:00",
+      "type": "late_recovery",
+      "payload": {
+        "member": "D",
+        "amount": "800"
+      }
+    }
+  ]
+}
